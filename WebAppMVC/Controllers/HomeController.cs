@@ -6,9 +6,27 @@ namespace WebAppMVC.Controllers;
 
 public class HomeController : Controller
 {
+    [HttpGet]
     public IActionResult Index()
     {
-        return View();
+        return View(new StudentInputModel());
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Index(StudentInputModel input)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(input);
+        }
+
+        var displayModel = new StudentDisplayModel
+        {
+            Course = input.Course
+        };
+
+        return View("Display", displayModel);
     }
 
     public IActionResult Privacy()

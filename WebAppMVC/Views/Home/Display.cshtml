@@ -1,0 +1,17 @@
+﻿@model WebAppMVC.Models.StudentDisplayModel
+
+@{
+    ViewData["Title"] = "Submitted Information";
+}
+
+<div class="container mt-4">
+    <h2>Submitted Information</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <p class="mb-0"><strong>Course:</strong> @Model.Course</p>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back to Form</a>
+</div>
